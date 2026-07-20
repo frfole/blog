@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="title">
+    This is my blog made with Zola.
+</h1>
+<h2 class="title">
+    Posts
+</h2>
+<ul>
+    {% set section_posts = get_section(path="posts/_index.md", lang=lang) %}
+    {% for page in section_posts.pages %}
+    <li><a href="{{ page.permalink | safe }}">{{ page.title }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock content %}
